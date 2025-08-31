@@ -6,12 +6,14 @@
 
     <title>Deadline Tracker</title>
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="global.css" />
   </head>
 
   <body>
     <header>
       <h1>Deadline Tracker</h1>
+
+      <a href="login.php">Login</a>
     </header>
   </body>
 </html>
