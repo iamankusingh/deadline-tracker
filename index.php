@@ -15,5 +15,9 @@
 
       <a href="login.php">Login</a>
     </header>
+
+<?php
+require('fetchTask.php');
+?>
   </body>
 </html>
