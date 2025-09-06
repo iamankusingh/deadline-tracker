@@ -1,23 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Deadline Tracker</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="global.css" />
-  </head>
+  <title>Deadline Tracker</title>
 
-  <body>
-    <header>
-      <h1>Deadline Tracker</h1>
+  <link rel="stylesheet" href="global.css" />
+</head>
 
-      <a href="login.php">Login</a>
-    </header>
+<body>
+  <header>
+    <h1>Deadline Tracker</h1>
 
-<?php
-require('fetchTask.php');
-?>
-  </body>
+    <a href="login.php">Login</a>
+  </header>
+
+  <hr>
+
+  <main>
+    <?php require('fetchTask.php'); ?>
+  </main>
+</body>
+
 </html>
