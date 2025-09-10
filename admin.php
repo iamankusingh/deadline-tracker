@@ -20,7 +20,7 @@
 
   <main>
     <section>
-      <form method="POST">
+      <form method="POST" onsubmit="handleSubmit(e)">
         <div>
           <label for="t">Task</label>
           <input type="text" name="task" id="t" />
@@ -76,31 +76,33 @@
       // $row = $result->fetch_assoc();
       if ($result->num_rows > 0) {
         while ($row = $result->fetch_assoc()) {
-          $rowId = $row['id'];
+          $taskId = $row['id'];
+
           echo "<div>";
-          echo "ID: " . $rowId . "<br>";
+          echo "ID: " . $taskId . "<br>";
           echo "Uploded By: " . $row['uploadedBy'] . "<br>";
           echo "Task: " . $row['taskName'] . "<br>";
           echo "By: " . $row['givenBy'] . "<br>";
           echo "On: " . $row['givenOn'] . "<br>";
           echo "Deadline: " . $row['deadline'] . "<br>";
           echo "Comment: " . $row['comment'] . "<br>";
-          echo "<form method='POST'>
-            <input type='text' name='taskId' value='$rowId' />
-            <input type='submit' name='deleteTask' value='Delete' />
-          </form>";
+          // echo "<form method='POST'>
+          //   <input type='text' name='taskId' value='$tasskId' />
+          //   <input type='submit' name='deleteTask' value='Delete' />
+          // </form>";
+          echo "<button onclick='deleteTask(\"$taskId\")'>Delete</button>";
           echo "</div> <br>";
         }
       }
 
-      if (isset($_POST['deleteTask'])) {
-        $taskId = $_POST['taskId'];
+      // if (isset($_POST['deleteTask'])) {
+      //   $taskId = $_POST['taskId'];
 
-        $sql = "DELETE FROM task where id = '$taskId'";
-        $conn->query($sql);
+      //   $sql = "DELETE FROM task where id = '$taskId'";
+      //   $conn->query($sql);
 
-        $conn->close();
-      }
+      //   $conn->close();
+      // }
       ?>
     </section>
   </main>
@@ -135,6 +137,20 @@
     $conn->close();
   }
   ?>
+
+  <script>
+    function deleteTask(taskId) {
+      console.log(taskId);
+      const xmlHttp = new XMLHttpRequest();
+      xmlHttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+          console.log(this.responseText);
+        }
+      }
+      xmlHttp.open("GET", "deleteTask.php?q=" + taskId, true);
+      xmlHttp.send();
+    }
+  </script>
 </body>
 
 </html>
