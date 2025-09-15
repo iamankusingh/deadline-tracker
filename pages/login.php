@@ -7,7 +7,7 @@
 
   <title>Login - Admin</title>
 
-  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="../global.css" />
 </head>
 
 <body>

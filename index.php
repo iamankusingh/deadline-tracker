@@ -14,13 +14,13 @@
   <header>
     <h1>Deadline Tracker</h1>
 
-    <a href="login.php">Login</a>
+    <a href="./pages/login.php">Login</a>
   </header>
 
   <hr>
 
   <main>
-    <?php require('fetchTask.php'); ?>
+    <?php require('./functions/fetchTask.php'); ?>
   </main>
 </body>
 

@@ -7,20 +7,22 @@
 
   <title>Admin - Deadline Tracker</title>
 
-  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="../global.css" />
 </head>
 
 <body>
   <header>
     <h1>
-      <?php echo $_COOKIE['username'] ?>
+      <span id="uname">
+        <?php echo $_COOKIE['username'] ?>
+      </span>
       - Deadline Tracker
     </h1>
   </header>
 
   <main>
     <section>
-      <form method="POST" onsubmit="handleSubmit(e)">
+      <form method="POST" id="form">
         <div>
           <label for="t">Task</label>
           <input type="text" name="task" id="t" />
@@ -56,6 +58,7 @@
     <hr>
 
     <section>
+      <!-- display task -->
       <?php
       $server = 'localhost';
       $dbUsername = 'root';
@@ -86,59 +89,45 @@
           echo "On: " . $row['givenOn'] . "<br>";
           echo "Deadline: " . $row['deadline'] . "<br>";
           echo "Comment: " . $row['comment'] . "<br>";
-          // echo "<form method='POST'>
-          //   <input type='text' name='taskId' value='$tasskId' />
-          //   <input type='submit' name='deleteTask' value='Delete' />
-          // </form>";
           echo "<button onclick='deleteTask(\"$taskId\")'>Delete</button>";
           echo "</div> <br>";
         }
       }
 
-      // if (isset($_POST['deleteTask'])) {
-      //   $taskId = $_POST['taskId'];
-
-      //   $sql = "DELETE FROM task where id = '$taskId'";
-      //   $conn->query($sql);
-
-      //   $conn->close();
+      $conn->close();
       // }
       ?>
     </section>
   </main>
 
-
-  <?php
-  $username = $_COOKIE['username'];
-
-  if (isset($_POST['add-btn'])) {
-    $task = $_POST['task'];
-    $givenBy = $_POST['givenBy'];
-    $givenOn = $_POST['givenOn'];
-    $deadline = $_POST['deadline'];
-    $comment = $_POST['comment'];
-
-    $server = 'localhost';
-    $dbUsername = 'root';
-    $dbPassword = '';
-    $dbName = 'deadline tracker';
-
-    // databse connection
-    $conn = new mysqli($server, $dbUsername, $dbPassword, $dbName);
-
-    // check connection
-    if ($conn->connect_error) {
-      die("Connection failed: " . $conn->connect_error);
-    }
-
-    $sql = "INSERT INTO task VALUES(UUID(), '$task', '$givenBy', '$givenOn', '$deadline', '$comment', '$username');";
-    $result = $conn->query($sql);
-
-    $conn->close();
-  }
-  ?>
-
   <script>
+    // add task
+    const form = document.getElementById("form");
+
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      console.log("Form clicked");
+
+      const formData = new FormData(form);
+      formData.append("username", "<?php echo $_COOKIE['username'] ?>");
+
+      console.log("Data to send ", Object.fromEntries(formData.entries()));
+
+      try {
+        const response = await fetch("../functions/addTask.php", {
+          method: "POST",
+          body: formData
+        });
+
+        const responseText = await response.text();
+
+        console.log("Response : ", responseText);
+      } catch (error) {
+        console.log("Error", error);
+      }
+    })
+
+    // delete task
     function deleteTask(taskId) {
       console.log(taskId);
       const xmlHttp = new XMLHttpRequest();
@@ -147,7 +136,7 @@
           console.log(this.responseText);
         }
       }
-      xmlHttp.open("GET", "deleteTask.php?q=" + taskId, true);
+      xmlHttp.open("GET", "../functions/deleteTask.php?q=" + taskId, true);
       xmlHttp.send();
     }
   </script>
