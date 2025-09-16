@@ -18,14 +18,15 @@ $result = $conn->query($sql);
 // $row = $result->fetch_assoc();
 if ($result->num_rows > 0) {
   while ($row = $result->fetch_assoc()) {
-    echo "<div>";
-    echo "ID: " . $row['id'] . "<br>";
-    echo "Uploded By: " . $row['uploadedBy'] . "<br>";
-    echo "Task: " . $row['taskName'] . "<br>";
-    echo "By: " . $row['givenBy'] . "<br>";
-    echo "On: " . $row['givenOn'] . "<br>";
-    echo "Deadline: " . $row['deadline'] . "<br>";
-    echo "Comment: " . $row['comment'] . "<br>";
-    echo "</div> <br>";
+    echo "<div class='oneTask'>";
+    echo "<p>" . $row['uploadedBy'] . "</p><hr>";
+    echo "<p class='taskName'>" . $row['taskName'] . "</p>";
+    // echo "<p>ID: " . $row['id'] . "</p>";
+    echo "<p>By: " . $row['givenBy'] . "</p>";
+    echo "<p>On: " . $row['givenOn'] . "</p>";
+    echo "<p class='deadline'>Deadline: " . $row['deadline'] . "</p>";
+    // echo "<p>Comment:</p>";
+    echo "<p class='comment'>Comment: " . $row['comment'] . "</p>";
+    echo "</div>";
   }
 }

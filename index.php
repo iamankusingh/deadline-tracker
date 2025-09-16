@@ -11,13 +11,11 @@
 </head>
 
 <body>
-  <header>
+  <header class="header">
     <h1>Deadline Tracker</h1>
 
     <a href="./pages/login.php">Login</a>
   </header>
-
-  <hr>
 
   <main>
     <?php require('./functions/fetchTask.php'); ?>
