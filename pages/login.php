@@ -8,24 +8,28 @@
   <title>Login - Admin</title>
 
   <link rel="stylesheet" href="../global.css" />
+  <link rel="stylesheet" href="./login.css" />
 </head>
 
 <body>
-  <form method="POST">
-    <div>
-      <label for="uname">Username</label>
-      <input type="text" name="username" id="uname" required />
-    </div>
+  <main class="login-main">
+    <form method="POST" class="login-form">
+      <div>
+        <label for="uname">Username</label><br>
+        <input type="text" name="username" id="uname" required />
+      </div>
 
-    <div>
-      <label for="pass">Password</label>
-      <input type="password" name="password" id="pass" required />
-    </div>
+      <div>
+        <label for="pass">Password</label><br>
+        <input type="password" name="password" id="pass" required />
+      </div>
 
-    <div>
-      <input type="submit" name="submit-btn" value="Login" />
-    </div>
-  </form>
+      <div>
+        <input type="reset" value="Clear" class="button" />
+        <input type="submit" name="submit-btn" value="Login" class="button" />
+      </div>
+    </form>
+  </main>
 
   <?php
   if (isset($_POST['submit-btn'])) {
