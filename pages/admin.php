@@ -8,94 +8,92 @@
   <title>Admin - Deadline Tracker</title>
 
   <link rel="stylesheet" href="../global.css" />
+  <link rel="stylesheet" href="./admin.css">
 </head>
 
 <body>
-  <header>
+  <header class="header">
     <h1>
-      <span id="uname">
-        <?php echo $_COOKIE['username'] ?>
-      </span>
+      <?php echo $_COOKIE['username'] ?>
       - Deadline Tracker
     </h1>
   </header>
 
   <main>
-    <section>
-      <form method="POST" id="form">
-        <div>
-          <label for="t">Task</label>
-          <input type="text" name="task" id="t" />
-        </div>
+    <form method="POST" id="form">
+      <div class="box">
+        <label for="t">Task</label>
+        <input type="text" name="task" id="t" class="input" />
+      </div>
 
-        <div>
-          <label for="gb">Given by</label>
-          <input type="text" name="givenBy" id="gb" />
-        </div>
+      <div class="box">
+        <label for="gb">Given by</label>
+        <input type="text" name="givenBy" id="gb" class="input" />
+      </div>
 
-        <div>
-          <label for="go">Given on</label>
-          <input type="date" name="givenOn" id="go" />
-        </div>
+      <div class="box">
+        <label for="go">Given on</label>
+        <input type="date" name="givenOn" id="go" class="input" />
+      </div>
 
-        <div>
-          <label for="dl">Deadline</label>
-          <input type="date" name="deadline" id="dl" />
-        </div>
+      <div class="box">
+        <label for="dl">Deadline</label>
+        <input type="date" name="deadline" id="dl" class="input" />
+      </div>
 
-        <div>
-          <label for="cmt">Comments</label>
-          <textarea name="comment" id="cmt"></textarea>
-        </div>
+      <div class="box">
+        <label for="cmt">Comments</label>
+        <input type="text" name="comment" id="cmt" class="input" />
+      </div>
 
-        <div>
-          <input type="reset" value="Clear" />
-          <input type="submit" name="add-btn" value="Add" />
-        </div>
-      </form>
-    </section>
+      <div>
+        <input type="reset" value="Clear" class="button" />
+        <input type="submit" name="add-btn" value="Add" class="button" />
+      </div>
+    </form>
 
-    <hr>
-
-    <section>
+    <section class="main">
       <!-- display task -->
       <?php
-      $server = 'localhost';
-      $dbUsername = 'root';
-      $dbPassword = '';
-      $dbName = 'deadline tracker';
+      function fetchTask()
+      {
+        $server = 'localhost';
+        $dbUsername = 'root';
+        $dbPassword = '';
+        $dbName = 'deadline tracker';
 
-      // databse connection
-      $conn = new mysqli($server, $dbUsername, $dbPassword, $dbName);
+        // databse connection
+        $conn = new mysqli($server, $dbUsername, $dbPassword, $dbName);
 
-      // check connection
-      if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-      }
-
-      $sql = "SELECT * FROM task";
-      $result = $conn->query($sql);
-
-      // $row = $result->fetch_assoc();
-      if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
-          $taskId = $row['id'];
-
-          echo "<div>";
-          echo "ID: " . $taskId . "<br>";
-          echo "Uploded By: " . $row['uploadedBy'] . "<br>";
-          echo "Task: " . $row['taskName'] . "<br>";
-          echo "By: " . $row['givenBy'] . "<br>";
-          echo "On: " . $row['givenOn'] . "<br>";
-          echo "Deadline: " . $row['deadline'] . "<br>";
-          echo "Comment: " . $row['comment'] . "<br>";
-          echo "<button onclick='deleteTask(\"$taskId\")'>Delete</button>";
-          echo "</div> <br>";
+        // check connection
+        if ($conn->connect_error) {
+          die("Connection failed: " . $conn->connect_error);
         }
-      }
 
-      $conn->close();
-      // }
+        $sql = "SELECT * FROM task";
+        $result = $conn->query($sql);
+
+        // $row = $result->fetch_assoc();
+        if ($result->num_rows > 0) {
+          while ($row = $result->fetch_assoc()) {
+            $taskId = $row['id'];
+
+            echo "<div class='oneTask'>";
+            echo "ID: " . $taskId . "<br>";
+            echo "Uploded By: " . $row['uploadedBy'] . "<br>";
+            echo "Task: " . $row['taskName'] . "<br>";
+            echo "By: " . $row['givenBy'] . "<br>";
+            echo "On: " . $row['givenOn'] . "<br>";
+            echo "Deadline: " . $row['deadline'] . "<br>";
+            echo "Comment: " . $row['comment'] . "<br>";
+            echo "<button class='button' onclick='deleteTask(\"$taskId\")'>Delete</button>";
+            echo "</div>";
+          }
+        }
+
+        $conn->close();
+      }
+      fetchTask();
       ?>
     </section>
   </main>
